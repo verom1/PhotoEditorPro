@@ -1,0 +1,85 @@
+﻿<Window x:Class="ImageEditor.Client.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Photo Editor Pro" Height="720" Width="1100" Background="#252526" WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Margin" Value="5,2"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Background" Value="#444"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Margin" Value="10,2"/>
+        </Style>
+        <Style TargetType="Label">
+            <Setter Property="Foreground" Value="#AAA"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,10,0,5"/>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="140"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="220"/>
+        </Grid.ColumnDefinitions>
+        <Border Grid.Column="0" Background="#333" BorderBrush="#111" BorderThickness="0,0,1,0">
+            <ScrollViewer>
+                <StackPanel>
+                    <Label Content="TOOLS"/>
+                    <Button Content="🖱 Move" Click="OnToolChanged_Click" Tag="Pointer"/>
+                    <Button Content="✂ Crop" Click="OnToolChanged_Click" Tag="Crop"/>
+                    <Separator Height="15" Background="Transparent"/>
+                    <Label Content="TRANSFORM"/>
+                    <Button Content="↻ Rotate 90°" Click="BtnRotate_Click"/>
+                    <Button Content="Flip ↔" Click="BtnFlipH_Click"/>
+                    <Separator Height="15" Background="Transparent"/>
+                    <Label Content="FILTERS"/>
+                    <CheckBox Content="B &amp; W" Click="Filter_Changed" Tag="BW"/>
+                    <CheckBox Content="Sepia" Click="Filter_Changed" Tag="Sepia"/>
+                    <CheckBox Content="Invert" Click="Filter_Changed" Tag="Invert"/>
+                    <Separator Height="15" Background="Transparent"/>
+                    <Label Content="BRIGHTNESS"/>
+                    <Grid Margin="10,0">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <TextBlock Text="-100" Foreground="Gray" Grid.Column="0"/>
+                        <Slider x:Name="BrightnessSlider" Grid.Column="1" Minimum="-100" Maximum="100" Value="0" Margin="5,0" ValueChanged="SliderBrightness_ValueChanged"/>
+                        <TextBlock Text="+100" Foreground="Gray" Grid.Column="2"/>
+                    </Grid>
+                    <Button Content="Reset" Click="BtnResetBrightness_Click" FontSize="10" Height="20" Margin="10,5" Background="#222"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+        <ScrollViewer Grid.Column="1" Background="#1E1E1E" Padding="20" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+            <Border BorderBrush="#444" BorderThickness="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Canvas x:Name="MainCanvas" Width="800" Height="600" Background="White" ClipToBounds="True"
+                        MouseDown="MainCanvas_MouseDown" MouseMove="MainCanvas_MouseMove" MouseUp="MainCanvas_MouseUp"/>
+            </Border>
+        </ScrollViewer>
+        <Border Grid.Column="2" Background="#2D2D30" BorderBrush="#111" BorderThickness="1,0,0,0">
+            <StackPanel>
+                <Label Content="FILE SYSTEM"/>
+                <Button Content="📂 Open Image" Click="BtnOpen_Click" Background="#007ACC"/>
+                <Button Content="💾 Save Local" Click="BtnSave_Click" Background="#28A745"/>
+                <Button Content="☁ Upload Cloud" Click="BtnUpload_Click" Background="#6C757D"/>
+                <Separator Height="20" Background="Transparent"/>
+                <Label Content="EDITING"/>
+                <Grid Margin="10,0">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                    <Button Grid.Column="0" Content="↩ Undo" Click="BtnUndo_Click"/>
+                    <Button Grid.Column="1" Content="↪ Redo" Click="BtnRedo_Click"/>
+                </Grid>
+                <Button Content="📄 Duplicate" Click="BtnDuplicate_Click"/>
+                <Button Content="📦 Group All" Click="BtnGroup_Click"/>
+                <Button Content="➕ Add Shape" Click="BtnAdd_Click" Background="#444" Foreground="Gray"/>
+                <Separator Height="20" Background="Transparent"/>
+                <Label Content="INFO"/>
+                <TextBlock x:Name="StatusText" Text="Ready" Foreground="LightGray" Margin="10" TextWrapping="Wrap"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
